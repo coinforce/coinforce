@@ -67,7 +67,7 @@ h2{font-size:20px;font-weight:700;margin:6px 0 14px;text-wrap:balance}
 .cur-wrap{position:relative}
 .cur-btn{display:inline-flex;align-items:center;gap:3px;padding:6px 8px 6px 11px;border-radius:99px;background:var(--surface2);font-weight:700;font-size:13px;color:var(--fg)}
 .cur-btn svg{width:15px;height:15px;color:var(--muted)}
-.cur-menu{position:absolute;top:calc(100% + 6px);right:0;max-width:calc(100vw - 32px);z-index:30;min-width:210px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:6px;box-shadow:0 12px 32px rgba(0,0,0,.35)}
+.cur-menu{position:absolute;top:calc(100% + 6px);left:0;right:auto;max-width:calc(100vw - 32px);z-index:30;min-width:210px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:6px;box-shadow:0 12px 32px rgba(0,0,0,.35)}
 .cur-menu button{display:grid;grid-template-columns:34px 44px 1fr;align-items:center;width:100%;padding:10px;border-radius:10px;text-align:left;font-size:14px}
 .cur-menu button b{font-size:16px;color:var(--accent)}.cur-menu button small{color:var(--muted);font-size:12.5px}
 .cur-menu button.on{background:var(--surface2)}
@@ -3411,7 +3411,10 @@ const curRate=()=>FX[CUR]||null;
 function curFmt(x){const r=curRate();if(!r)return usd(x);const v=x*r,s=CUR_SYM[CUR];return (v<0?"-":"")+(CUR==="AED"?s+" ":s)+fmtN(Math.abs(v),2)}
 async function loadFX(){try{const {data,error}=await sb.rpc("fx_rates");if(!error&&data){for(const k of ["TRY","EUR","AED"])if(+data[k]>0)FX[k]=+data[k];renderBal()}}catch(e){}}
 function renderCurMenu(){[...$("curMenu").children].forEach(b=>{b.classList.toggle("on",b.dataset.cur===CUR);b.disabled=!FX[b.dataset.cur]})}
-$("curBtn").addEventListener("click",e=>{e.stopPropagation();renderCurMenu();$("curMenu").hidden=!$("curMenu").hidden});
+function placeCurMenu(){const m=$("curMenu");if(m.hidden)return;const w=window.innerWidth,wr=m.parentElement.getBoundingClientRect(),mw=m.offsetWidth;
+  const left=Math.max(8,Math.min(wr.left,w-mw-8));m.style.right="auto";m.style.left=(left-wr.left)+"px"}
+$("curBtn").addEventListener("click",e=>{e.stopPropagation();renderCurMenu();$("curMenu").hidden=!$("curMenu").hidden;placeCurMenu()});
+window.addEventListener("resize",placeCurMenu);
 $("curMenu").addEventListener("click",e=>{const b=e.target.closest("[data-cur]");if(!b||b.disabled)return;CUR=b.dataset.cur;try{localStorage.setItem("cf_cur",CUR)}catch(err){}$("curMenu").hidden=true;renderBal()});
 document.addEventListener("click",e=>{if(!e.target.closest(".cur-wrap"))$("curMenu").hidden=true});
 function renderBal(){
