@@ -4,16 +4,17 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>COINFORCE Yönetim</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&display=swap">
 <style>
   /* Layout: koyu fintech kontrol paneli — üstte durum özeti, altta kullanıcı tablosu */
   :root{
-    --bg:#0b0f17; --panel:#121826; --panel-2:#0f1420; --line:#1f2838;
-    --fg:#e8edf6; --muted:#8a97ad; --faint:#5d6a80;
-    --accent:#2fe6a6; --accent-ink:#04120c;
-    --gold:#e8b34a; --danger:#ff5f6d; --warn:#ffb020; --ok:#2fe6a6;
-    --radius:14px;
+    --bg:#0b0c10; --panel:#13151b; --panel-2:#0d0f14; --line:#22252e;
+    --fg:#f2f3f6; --muted:#8c93a3; --faint:#697082;
+    --accent:#a592ff; --accent-ink:#120b24;
+    --gold:#e0b252; --danger:#f5596d; --warn:#ffb020; --ok:#2fc88b;
+    --radius:12px;
     --mono:"SFMono-Regular",ui-monospace,"JetBrains Mono",Menlo,Consolas,monospace;
-    --sans:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+    --sans:"Geist",system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
   }
   *{box-sizing:border-box}
   html,body{height:100%}
@@ -37,7 +38,7 @@
   .brand{display:flex;align-items:center;gap:10px;margin-bottom:4px}
   .logo{
     width:30px;height:30px;border-radius:8px;display:grid;place-items:center;
-    background:linear-gradient(135deg,var(--accent),var(--gold));
+    background:linear-gradient(135deg,#b58cff,#5de0c5);
     color:var(--accent-ink);font-weight:800;font-size:16px;
   }
   .brand b{font-size:17px;letter-spacing:.3px}

@@ -1,5 +1,5 @@
 // COINFORCE service worker: uygulama kabuğunu önbelleğe alır; veriler her zaman sunucudan gelir.
-const CACHE = "arx-v6";
+const CACHE = "arx-v7";
 const AVATARS = "coinforce-avatars";
 const SHELL = ["./", "./index.html", "./manifest.json", "./icon-192.png", "./icon-512.png", "./apple-touch-icon.png"];
 
